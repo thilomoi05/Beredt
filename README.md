@@ -95,12 +95,12 @@ Full beskrivelse: **[docs/arkitektur.md](docs/arkitektur.md)**
 
 ## Kom i gang
 
-**Krever:** [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+**Krever:** [Docker Desktop](https://www.docker.com/products/docker-desktop/). Fungerer på Windows, Mac (Intel og Apple Silicon) og Linux.
 
 ```bash
 git clone https://github.com/thilomoi05/Beredt.git
 cd Beredt
-cp .env.example .env      # Windows (PowerShell): copy .env.example .env
+cp .env.example .env      # Virker i Terminal og PowerShell. I Ledetekst (cmd): copy .env.example .env
 docker compose up --build
 ```
 
@@ -120,6 +120,7 @@ Testbrukerne er bare for lokal kjøring. Mer om oppsett, porter og feilsøking: 
 - **Sikkerhetstest** mot vanlige angrep (OWASP): tilgangskontroll, CSRF, XSS, SQL-injeksjon, falske bilder, rate limiting
 - **System-, mobil- og brukertester**, med resultater og funn
 - **Alle endringer via pull request** med kodegjennomgang
+- **GitHub Actions** bygger appen, kjører alle testene og bygger Docker-imaget ved hver pull request og push til main ([`.github/workflows/ci.yml`](.github/workflows/ci.yml))
 
 Detaljerte testresultater: **[docs/testing.md](docs/testing.md)**
 
