@@ -1,0 +1,39 @@
+# GitHub Actions: bygger appen og kjører testene automatisk.
+# Kjører ved hver push til main og ved hver pull request mot main.
+# Resultatet vises i Actions-fanen på GitHub, og som grønn hake eller rødt kryss på pull requesten.
+name: Bygg og test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  bygg-og-test:
+    runs-on: ubuntu-latest
+    steps:
+      # Henter koden fra repoet
+      - uses: actions/checkout@v4
+
+      # Installerer .NET 10 (samme versjon som prosjektet bruker)
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      # Bygger testprosjektet, som også bygger selve appen (ProjectReference)
+      - name: Bygg
+        run: dotnet build Beredskapsportal.Tests/Beredskapsportal.Tests.csproj
+
+      # Kjører alle enhetstestene. Feiler én test, blir hele kjøringen rød.
+      - name: Kjør tester
+        run: dotnet test Beredskapsportal.Tests/Beredskapsportal.Tests.csproj --no-build --verbosity normal
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Sjekker at Docker-imaget kan bygges, slik det gjøres med docker compose up --build
+      - name: Bygg Docker-image
+        run: docker build -t beredt .
